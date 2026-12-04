@@ -6,4 +6,4 @@
 
 `cms.ContentSlider` gains `alignCaptions` (`boolean | ResponsiveProp<boolean>`), passed to `CarouselShell`, which adds `cmsc-pb-carousel--captions-sm|md|lg` for each breakpoint where it is on; in that breakpoint's range the stylesheet gives each `cms.CarouselImage` caption a two-line minimum height (`2lh`) and clamps longer text to two lines with an ellipsis.
 
-Nothing is added to any `defaultProps`; every new prop unset renders the same markup as before.
+Nothing is added to any `defaultProps`; every new prop unset renders the same markup as before. One stylesheet change applies with nothing set: the showcase card (`.cmsc-pb-product-card--showcase`), which has no border and no background, no longer has a corner of its own (`border-radius: 0`). Its 8 px card corner had clipped the image frame's top corners whatever `cardRadius` chose, and had rounded the ends of a `cardDivider: 'line'`. The image frame keeps its 8 px default, so an unset card looks the same apart from the line's ends, which are now square.
